@@ -1,0 +1,60 @@
+---
+const navLinks = [
+  { href: '#how-it-works', label: 'How It Works' },
+  { href: '#agents', label: 'Agents' },
+  { href: '#comparison', label: 'Comparison' },
+];
+---
+
+<div id="scroll-sentinel" aria-hidden="true" class="absolute top-0 left-0 h-px w-full"></div>
+
+<header
+  id="site-header"
+  data-scrolled="false"
+  class="fixed top-0 inset-x-0 z-50 transition-colors duration-200"
+>
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2 text-text font-bold text-lg">
+      <span class="size-2 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)]"></span>
+      Loopwise
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8">
+      {navLinks.map(({ href, label }) => (
+        <a href={href} class="text-text-muted hover:text-text transition-colors text-sm">
+          {label}
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href="#early-access"
+      class="bg-accent hover:bg-accent-bright text-bg font-semibold text-sm px-4 py-2 rounded-md transition-colors"
+    >
+      Request Early Access
+    </a>
+  </div>
+</header>
+
+<style>
+  #site-header[data-scrolled="true"] {
+    background: color-mix(in srgb, var(--color-bg) 80%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+  }
+</style>
+
+<script>
+  const sentinel = document.getElementById('scroll-sentinel');
+  const header = document.getElementById('site-header');
+
+  if (sentinel && header) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        header.dataset.scrolled = entry.isIntersecting ? 'false' : 'true';
+      },
+      { threshold: 0 }
+    );
+    observer.observe(sentinel);
+  }
+</script>
