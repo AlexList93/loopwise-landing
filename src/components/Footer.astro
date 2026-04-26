@@ -1,0 +1,41 @@
+---
+const navLinks = [
+  { href: '#how-it-works', label: 'How It Works' },
+  { href: '#agents', label: 'Agents' },
+  { href: '#comparison', label: 'Comparison' },
+];
+---
+
+<footer class="py-12 border-t border-border">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+      <div>
+        <a href="#" class="flex items-center gap-2 text-text font-bold text-lg">
+          <span class="size-2 rounded-full bg-accent"></span>
+          Loopwise
+        </a>
+        <p class="text-text-dim text-sm mt-2">The AI SMM pipeline</p>
+      </div>
+
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {navLinks.map(({ href, label }) => (
+          <a href={href} class="text-text-muted hover:text-text transition-colors">{label}</a>
+        ))}
+        <a href="#" class="text-text-muted hover:text-text transition-colors">Privacy</a>
+        <a href="#" class="text-text-muted hover:text-text transition-colors">Terms</a>
+      </nav>
+
+      <div class="flex md:justify-end gap-3 font-mono text-sm text-text-dim">
+        <a href="#" class="hover:text-text transition-colors" aria-label="Twitter / X">X</a>
+        <span>·</span>
+        <a href="#" class="hover:text-text transition-colors" aria-label="LinkedIn">in</a>
+        <span>·</span>
+        <a href="#" class="hover:text-text transition-colors" aria-label="Instagram">IG</a>
+      </div>
+    </div>
+
+    <p class="text-xs text-text-dim text-center mt-8 pt-8 border-t border-border">
+      © 2026 Loopwise. All rights reserved.
+    </p>
+  </div>
+</footer>
