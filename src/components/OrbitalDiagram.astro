@@ -1,0 +1,50 @@
+<div class="relative w-[320px] h-[320px] md:w-[400px] md:h-[400px]">
+  <svg viewBox="0 0 400 400" class="w-full h-full" aria-hidden="true">
+    <defs>
+      <radialGradient id="core-glow">
+        <stop offset="0%" stop-color="#A78BFA" stop-opacity="1" />
+        <stop offset="40%" stop-color="#8B5CF6" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <g class="ring ring-outer">
+      <circle cx="200" cy="200" r="170" fill="none" stroke="#8B5CF6" stroke-width="0.5" stroke-opacity="0.2" />
+      <circle cx="200" cy="20" r="6" fill="#A78BFA" />
+      <path d="M 130 28 Q 165 18 195 22" fill="none" stroke="#A78BFA" stroke-width="1" stroke-opacity="0.5" />
+    </g>
+
+    <g class="ring ring-middle">
+      <circle cx="200" cy="200" r="120" fill="none" stroke="#8B5CF6" stroke-width="0.5" stroke-opacity="0.35" />
+      <circle cx="320" cy="135" r="4" fill="#A78BFA" fill-opacity="0.7" />
+      <circle cx="320" cy="265" r="4" fill="#A78BFA" fill-opacity="0.6" />
+    </g>
+
+    <g class="ring ring-inner">
+      <circle cx="200" cy="200" r="75" fill="none" stroke="#8B5CF6" stroke-width="0.5" stroke-opacity="0.5" />
+      <circle cx="80" cy="265" r="4" fill="#A78BFA" fill-opacity="0.6" />
+      <circle cx="80" cy="135" r="4" fill="#A78BFA" fill-opacity="0.7" />
+      <circle cx="200" cy="365" r="4" fill="#A78BFA" fill-opacity="0.5" />
+    </g>
+
+    <circle cx="200" cy="200" r="90" fill="url(#core-glow)" class="core" />
+    <circle cx="200" cy="200" r="14" fill="#FAFAFA" />
+    <circle cx="200" cy="200" r="22" fill="none" stroke="#FAFAFA" stroke-width="1" stroke-opacity="0.4" />
+  </svg>
+
+  <div class="absolute top-3 left-3 font-mono text-xs text-text-dim tracking-[0.15em]">// 6 AGENTS</div>
+  <div class="absolute bottom-3 right-3 font-mono text-xs text-text-dim tracking-[0.15em]">// CORE LOOP</div>
+</div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .ring { transform-origin: 200px 200px; transform-box: fill-box; }
+    .ring-outer { animation: spin 60s linear infinite; }
+    .ring-middle { animation: spin 90s linear infinite reverse; }
+    .ring-inner { animation: spin 75s linear infinite; }
+    .core { animation: pulse 4s ease-in-out infinite; }
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+</style>
