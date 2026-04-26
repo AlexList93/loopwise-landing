@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050510;
+  --color-surface: #0A0514;
+  --color-surface-2: #1A0F2E;
+  --color-border: #1F1B2E;
+  --color-accent: #8B5CF6;
+  --color-accent-bright: #A78BFA;
+  --color-accent-soft: #C4B5FD;
+  --color-text: #FAFAFA;
+  --color-text-muted: #A0A0B8;
+  --color-text-dim: #71717A;
+
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+/* Section reveal animation — applied via .reveal class + .visible toggle */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
