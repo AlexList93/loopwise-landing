@@ -1,0 +1,42 @@
+---
+const pillars = [
+  {
+    glyph: '⟳',
+    title: 'Closed Loop',
+    body: 'Not a tool — a system. Research → Score → Produce → Publish → Analyze → Research. Every cycle makes the next one better.',
+  },
+  {
+    glyph: '◆',
+    title: '6 Specialized Agents',
+    body: 'Each agent is an expert at one job. Together they replace an entire SMM team: researcher, analyst, strategist, designer, publisher, data scientist.',
+  },
+  {
+    glyph: '$',
+    title: 'Revenue Attribution',
+    body: 'Stop measuring likes. Loopwise tracks which posts drive actual conversions and revenue — and feeds winners into paid ads automatically.',
+  },
+];
+---
+
+<section id="how-it-works" class="py-20 md:py-32">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="max-w-3xl mb-16 reveal">
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
+        Meet Loopwise — the autonomous SMM pipeline
+      </h2>
+      <p class="text-lg md:text-xl text-text-muted mt-4 leading-relaxed">
+        6 specialized AI agents. One closed loop. Every post is researched, scored, produced, published, and measured — automatically.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      {pillars.map(({ glyph, title, body }) => (
+        <div class="reveal bg-surface border border-border rounded-lg p-6 hover:border-accent/40 hover:shadow-[0_0_24px_rgb(139_92_246/0.15)] transition-all">
+          <div class="text-3xl font-mono text-accent-bright mb-4">{glyph}</div>
+          <h3 class="text-xl font-bold text-text">{title}</h3>
+          <p class="text-text-muted mt-3 leading-relaxed">{body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
