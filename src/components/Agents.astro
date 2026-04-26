@@ -1,0 +1,146 @@
+---
+const agents = [
+  {
+    num: '01',
+    name: 'Researcher',
+    tagline: 'Monitors competitors, trends, and niche conversations',
+    body: 'Tracks competitor posts (3+ days old to see real engagement). Identifies top-performing formats, hooks, CTAs, and visual patterns across Instagram, TikTok, Facebook, X, and YouTube. Flags platforms it cannot access and escalates.',
+    outputs: ['RAW DATA', 'METRICS', 'TRENDS'],
+  },
+  {
+    num: '02',
+    name: 'Scorer',
+    tagline: 'Ranks ideas by predicted engagement',
+    body: 'Scores content by engagement potential. Breaks down descriptive features: colors, format (carousel/reel/static), slide count, hero presence, CTA type, audience interaction patterns. Creates a ranked priority list — the Producer only works on top-ranked ideas.',
+    outputs: ['RANKED IDEAS', 'FEATURE TAGS'],
+  },
+  {
+    num: '03',
+    name: 'Producer',
+    tagline: 'Turns scored ideas into platform-ready content',
+    body: 'Writes platform-specific copy, reel scripts, carousel breakdowns, visual prompts. Two modes: regular content (per platform) and full campaign sequences (warm-up → announce → social proof → push → follow-up).',
+    outputs: ['COPY', 'SCRIPTS', 'CAMPAIGNS'],
+  },
+  {
+    num: '04',
+    name: 'Production Agent',
+    tagline: 'Generates the actual media assets',
+    body: 'Routes production tasks to the best tool for each format: video models for reels, image models for static and carousels, voice synthesis for narration, LLMs for long-form text. Auto-selects optimal model stack per asset.',
+    outputs: ['IMAGES', 'VIDEOS', 'AUDIO'],
+  },
+  {
+    num: '05',
+    name: 'Publisher',
+    tagline: 'Handles cross-platform distribution',
+    body: 'Connects to Meta, TikTok, YouTube, X, LinkedIn APIs (or via Buffer / Make / n8n connectors). Adapts format per platform: aspect ratios, caption length, hashtags, thumbnails. Schedules posts at peak audience activity.',
+    outputs: ['CROSS-POSTING', 'SCHEDULING'],
+  },
+  {
+    num: '06',
+    name: 'Analyst',
+    tagline: 'Closes the loop — measures and learns',
+    body: 'Connects to platform analytics and your internal database. Measures real conversion to revenue, not just likes. Two learning loops: revenue feedback to the Scorer, production feedback to the Production Agent. Promotes winners to paid ads.',
+    outputs: ['REVENUE TRACKING', 'FEEDBACK LOOP', 'PAID ADS'],
+  },
+];
+---
+
+<section id="agents" class="py-20 md:py-32">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="max-w-3xl mb-12 md:mb-16 reveal">
+      <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent-bright">// HOW IT WORKS</span>
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight mt-4">
+        6 agents. One pipeline. Full autopilot.
+      </h2>
+    </div>
+
+    <!-- Desktop: Tab Stepper -->
+    <div class="hidden md:block reveal" data-tab-stepper data-active="1">
+      <div role="tablist" class="grid grid-cols-6 gap-2 mb-8">
+        {agents.map((agent, i) => (
+          <button
+            type="button"
+            data-tab={i + 1}
+            data-active={i === 0 ? 'true' : 'false'}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            class="py-3 border-b-2 border-border text-left font-mono text-sm tracking-wider text-text-dim hover:text-text transition-colors data-[active=true]:border-accent-bright data-[active=true]:text-accent-bright"
+          >
+            {agent.num}
+          </button>
+        ))}
+      </div>
+
+      <div class="bg-gradient-to-b from-surface-2 to-surface border border-border rounded-lg p-8 min-h-[280px]">
+        {agents.map((agent, i) => (
+          <div data-panel={i + 1} class="transition-opacity duration-200" hidden={i !== 0}>
+            <div class="flex items-baseline gap-3 mb-2 flex-wrap">
+              <span class="font-mono text-sm text-accent-bright">AGENT {agent.num}</span>
+              <h3 class="text-2xl font-bold">{agent.name}</h3>
+            </div>
+            <p class="text-accent-soft italic">{agent.tagline}</p>
+            <p class="text-text-muted mt-4 leading-relaxed max-w-3xl">{agent.body}</p>
+            <div class="flex flex-wrap gap-2 mt-6">
+              {agent.outputs.map((output) => (
+                <span class="font-mono text-xs px-2 py-1 bg-accent/15 text-accent-soft rounded">+ {output}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Mobile: Accordion -->
+    <div class="md:hidden flex flex-col gap-3 reveal">
+      {agents.map((agent, i) => (
+        <details open={i === 0} class="bg-surface border border-border rounded-lg group">
+          <summary class="cursor-pointer list-none p-4 flex items-baseline gap-3">
+            <span class="font-mono text-sm text-accent-bright">{agent.num}</span>
+            <span class="font-bold text-lg">{agent.name}</span>
+            <span class="ml-auto text-text-dim group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <div class="px-4 pb-4">
+            <p class="text-accent-soft italic text-sm">{agent.tagline}</p>
+            <p class="text-text-muted mt-3 text-sm leading-relaxed">{agent.body}</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              {agent.outputs.map((output) => (
+                <span class="font-mono text-xs px-2 py-1 bg-accent/15 text-accent-soft rounded">+ {output}</span>
+              ))}
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Hide native disclosure marker on the accordion */
+  summary::-webkit-details-marker { display: none; }
+  summary::marker { content: ''; }
+</style>
+
+<script>
+  const stepper = document.querySelector<HTMLElement>('[data-tab-stepper]');
+  if (stepper) {
+    const tabs = stepper.querySelectorAll<HTMLButtonElement>('[data-tab]');
+    const panels = stepper.querySelectorAll<HTMLElement>('[data-panel]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab!;
+        stepper.dataset.active = target;
+
+        tabs.forEach((t) => {
+          const isActive = t.dataset.tab === target;
+          t.dataset.active = isActive ? 'true' : 'false';
+          t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        panels.forEach((p) => {
+          p.hidden = p.dataset.panel !== target;
+        });
+      });
+    });
+  }
+</script>
