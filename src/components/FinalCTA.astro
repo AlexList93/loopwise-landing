@@ -1,0 +1,145 @@
+---
+const platforms = ['Instagram', 'TikTok', 'Facebook', 'X', 'LinkedIn', 'YouTube'];
+---
+
+<section id="early-access" class="py-20 md:py-32">
+  <div class="max-w-2xl mx-auto px-6">
+    <div class="text-center mb-10 reveal">
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
+        Stop managing social. Start running it.
+      </h2>
+      <p class="text-lg md:text-xl text-text-muted mt-4 leading-relaxed">
+        Join the waitlist. First 100 users get 3 months free on the Pro plan.
+      </p>
+    </div>
+
+    <form id="early-access-form" class="reveal flex flex-col gap-4 bg-surface border border-border rounded-lg p-6 md:p-8" novalidate>
+      <div>
+        <label for="email" class="block text-sm text-text-muted mb-1">Work email *</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          class="w-full bg-bg border border-border rounded-md px-3 py-2 focus:outline-none focus:border-accent transition-colors"
+        />
+      </div>
+
+      <div>
+        <label for="name" class="block text-sm text-text-muted mb-1">Full name *</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          minlength="2"
+          autocomplete="name"
+          class="w-full bg-bg border border-border rounded-md px-3 py-2 focus:outline-none focus:border-accent transition-colors"
+        />
+      </div>
+
+      <div>
+        <label for="company" class="block text-sm text-text-muted mb-1">Company / Brand name *</label>
+        <input
+          id="company"
+          name="company"
+          type="text"
+          required
+          autocomplete="organization"
+          class="w-full bg-bg border border-border rounded-md px-3 py-2 focus:outline-none focus:border-accent transition-colors"
+        />
+      </div>
+
+      <div>
+        <label for="brands" class="block text-sm text-text-muted mb-1">How many brands/projects do you manage? *</label>
+        <select
+          id="brands"
+          name="brands"
+          required
+          class="w-full bg-bg border border-border rounded-md px-3 py-2 focus:outline-none focus:border-accent transition-colors"
+        >
+          <option value="">Choose…</option>
+          <option value="1-2">1-2</option>
+          <option value="3-5">3-5</option>
+          <option value="6-10">6-10</option>
+          <option value="10+">10+</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend class="block text-sm text-text-muted mb-2">Which platforms do you use? *</legend>
+        <div class="flex flex-wrap gap-3">
+          {platforms.map((p) => (
+            <label class="flex items-center gap-2 text-sm cursor-pointer">
+              <input type="checkbox" name="platforms" value={p} class="accent-accent" />
+              {p}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <button
+        type="submit"
+        class="bg-accent hover:bg-accent-bright text-bg font-semibold px-6 py-3 rounded-md transition-colors mt-2"
+      >
+        Request Early Access →
+      </button>
+
+      <p class="text-xs text-text-dim text-center mt-2">
+        Free for first 3 projects · No credit card required · Setup in under 10 minutes
+      </p>
+    </form>
+
+    <div
+      id="success"
+      class="reveal hidden bg-surface border border-accent/40 rounded-lg p-12 text-center shadow-[0_0_32px_rgb(139_92_246/0.2)]"
+    >
+      <div class="text-5xl text-accent mb-4">✓</div>
+      <h3 class="text-2xl font-bold">You're on the list!</h3>
+      <p class="text-text-muted mt-2">We'll reach out within 48 hours.</p>
+      <button
+        id="reset-form"
+        type="button"
+        class="text-accent-bright hover:text-accent text-sm mt-6 transition-colors"
+      >
+        ← Submit another
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('early-access-form') as HTMLFormElement | null;
+  const success = document.getElementById('success');
+  const resetBtn = document.getElementById('reset-form');
+
+  if (form && success) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // At least one platform must be checked
+      const platformsChecked = form.querySelectorAll<HTMLInputElement>('input[name="platforms"]:checked').length > 0;
+      if (!platformsChecked) {
+        alert('Please select at least one platform.');
+        return;
+      }
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      form.classList.add('hidden');
+      success.classList.remove('hidden');
+    });
+  }
+
+  if (resetBtn && form && success) {
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      success.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+  }
+</script>
