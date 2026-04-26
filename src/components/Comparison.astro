@@ -1,0 +1,54 @@
+---
+const rows: Array<{ capability: string; diy: string; loopwise: string }> = [
+  { capability: 'Trend research', diy: 'Manual, separate tool', loopwise: 'Auto, built-in (Agent 1)' },
+  { capability: 'Idea scoring', diy: 'Gut feeling', loopwise: 'Data-driven (Agent 2)' },
+  { capability: 'Content production', diy: 'Copy or design only', loopwise: 'Full package: copy + visuals + video + audio' },
+  { capability: 'Cross-platform publishing', diy: 'Scheduler only', loopwise: 'Format-adapted, timing-optimized' },
+  { capability: 'Revenue attribution', diy: 'Manual GA4 setup', loopwise: 'Automatic, closed-loop' },
+  { capability: 'Self-learning', diy: 'None', loopwise: 'Two feedback loops (revenue + production)' },
+  { capability: 'Campaign orchestration', diy: 'Manual planning', loopwise: 'Full-funnel auto-generation' },
+  { capability: 'Time investment', diy: '15-20 hrs/week', loopwise: '~1 hr/week (review only)' },
+];
+---
+
+<section id="comparison" class="py-20 md:py-32">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="max-w-3xl mb-12 reveal">
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight">
+        Loopwise vs. stitching 5 tools together
+      </h2>
+    </div>
+
+    <div class="reveal overflow-x-auto -mx-6 px-6">
+      <table class="w-full min-w-[640px] border-collapse">
+        <thead>
+          <tr>
+            <th class="text-left p-4 text-text-dim font-mono text-xs uppercase tracking-wider border-b border-border">
+              Capability
+            </th>
+            <th class="text-left p-4 text-text-dim font-medium border-b border-border">
+              DIY Stack
+              <span class="block text-xs text-text-dim font-normal mt-1">Buffer + Jasper + Trendwatch + Canva + GA4</span>
+            </th>
+            <th class="text-left p-4 text-accent-bright font-medium border-b border-l-2 border-accent">
+              Loopwise
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ capability, diy, loopwise }) => (
+            <tr class="even:bg-surface/50">
+              <td class="p-4 font-medium text-text">{capability}</td>
+              <td class="p-4 text-text-muted">
+                <span class="text-text-dim mr-2">✕</span>{diy}
+              </td>
+              <td class="p-4 text-text border-l-2 border-accent">
+                <span class="text-accent mr-2">✓</span>{loopwise}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
